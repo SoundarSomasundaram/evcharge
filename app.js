@@ -57,8 +57,8 @@ app.use((err, req, res, next) => {
   });
 });
 
-// Start server
-app.listen(PORT, () => {
+// Start server (0.0.0.0 required for cloud hosts like Render)
+app.listen(PORT, '0.0.0.0', () => {
   console.log(`
 ╔════════════════════════════════════════════════════╗
 ║   EV Charging Analytics API                        ║

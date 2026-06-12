@@ -3,6 +3,9 @@
   command = "npm run build"
   publish = "dist"
 
+# Required Netlify env var (set before deploy):
+# VITE_API_BASE_URL = https://your-api.onrender.com
+
 [[redirects]]
   from = "/*"
   to = "/index.html"

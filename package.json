@@ -5,7 +5,11 @@
   "main": "app.js",
   "scripts": {
     "start": "node app.js",
-    "dev": "nodemon app.js"
+    "dev": "nodemon app.js",
+    "build": "echo \"API ready\""
+  },
+  "engines": {
+    "node": ">=18"
   },
   "keywords": ["ev", "charging", "analytics", "llm"],
   "author": "",
