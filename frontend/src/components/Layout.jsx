@@ -1,6 +1,6 @@
 import { NavLink, Outlet } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import { fetchHealth } from '../api/client';
+import { fetchHealth, isDemoMode } from '../api/client';
 
 const navItems = [
   { to: '/', label: 'Dashboard', icon: '◈' },
@@ -49,7 +49,7 @@ export default function Layout() {
         <div className="sidebar-footer">
           <div className={`status-badge ${isOnline ? 'online' : 'offline'}`}>
             <span className="status-dot" />
-            {isOnline ? 'API Connected' : 'API Offline'}
+            {isDemoMode ? 'Demo Mode' : isOnline ? 'API Connected' : 'API Offline'}
           </div>
           {health?.version && (
             <span className="version-tag">v{health.version}</span>
