@@ -31,7 +31,7 @@ export default function Stations() {
       const res = await fetchStationAnalytics();
       setData(res.data);
     } catch (err) {
-      setError(err.response?.data?.error || err.message);
+      setError(err.message);
     } finally {
       setLoading(false);
     }
@@ -43,6 +43,7 @@ export default function Stations() {
 
   if (loading) return <LoadingSpinner message="Loading station analytics..." />;
   if (error) return <ErrorMessage message={error} onRetry={loadData} />;
+  if (!data) return <ErrorMessage message="No station data received from the API." onRetry={loadData} />;
 
   const chartData = Object.entries(data.stationBreakdown || {})
     .map(([name, sessions]) => ({

@@ -26,7 +26,7 @@ export default function Energy() {
       const res = await fetchEnergyAnalytics();
       setData(res.data);
     } catch (err) {
-      setError(err.response?.data?.error || err.message);
+      setError(err.message);
     } finally {
       setLoading(false);
     }
@@ -38,6 +38,7 @@ export default function Energy() {
 
   if (loading) return <LoadingSpinner message="Loading energy analytics..." />;
   if (error) return <ErrorMessage message={error} onRetry={loadData} />;
+  if (!data) return <ErrorMessage message="No energy data received from the API." onRetry={loadData} />;
 
   const barData = [
     { metric: 'Total', value: data.totalEnergyConsumed },

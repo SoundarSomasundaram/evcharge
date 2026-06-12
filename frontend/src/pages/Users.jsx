@@ -17,7 +17,7 @@ export default function Users() {
       const res = await fetchUserAnalytics();
       setData(res.data);
     } catch (err) {
-      setError(err.response?.data?.error || err.message);
+      setError(err.message);
     } finally {
       setLoading(false);
     }
@@ -29,6 +29,7 @@ export default function Users() {
 
   if (loading) return <LoadingSpinner message="Loading user analytics..." />;
   if (error) return <ErrorMessage message={error} onRetry={loadData} />;
+  if (!data) return <ErrorMessage message="No user data received from the API." onRetry={loadData} />;
 
   return (
     <div className="page">

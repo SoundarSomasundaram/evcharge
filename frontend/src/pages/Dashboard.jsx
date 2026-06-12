@@ -40,7 +40,7 @@ export default function Dashboard() {
       setEnergy(energyRes.data);
       setDataSource(sessionRes.dataSource);
     } catch (err) {
-      setError(err.response?.data?.error || err.message);
+      setError(err.message);
     } finally {
       setLoading(false);
     }
@@ -52,6 +52,14 @@ export default function Dashboard() {
 
   if (loading) return <LoadingSpinner message="Loading dashboard..." />;
   if (error) return <ErrorMessage message={error} onRetry={loadData} />;
+  if (!session || !energy) {
+    return (
+      <ErrorMessage
+        message="No data received from the API. Check that the backend is running and VITE_API_BASE_URL is set on Netlify."
+        onRetry={loadData}
+      />
+    );
+  }
 
   const chartData = [
     { name: 'Completed', value: session.completed },
@@ -86,31 +94,35 @@ export default function Dashboard() {
         <div className="card">
           <h3>Session Status Breakdown</h3>
           <div className="chart-container">
-            <ResponsiveContainer width="100%" height={280}>
-              <PieChart>
-                <Pie
-                  data={chartData}
-                  cx="50%"
-                  cy="50%"
-                  innerRadius={60}
-                  outerRadius={100}
-                  paddingAngle={3}
-                  dataKey="value"
-                >
-                  {chartData.map((entry) => (
-                    <Cell key={entry.name} fill={STATUS_COLORS[entry.name]} />
-                  ))}
-                </Pie>
-                <Tooltip
-                  contentStyle={{
-                    background: '#111820',
-                    border: '1px solid #1e293b',
-                    borderRadius: '8px',
-                  }}
-                />
-                <Legend />
-              </PieChart>
-            </ResponsiveContainer>
+            {chartData.length > 0 ? (
+              <ResponsiveContainer width="100%" height={280}>
+                <PieChart>
+                  <Pie
+                    data={chartData}
+                    cx="50%"
+                    cy="50%"
+                    innerRadius={60}
+                    outerRadius={100}
+                    paddingAngle={3}
+                    dataKey="value"
+                  >
+                    {chartData.map((entry) => (
+                      <Cell key={entry.name} fill={STATUS_COLORS[entry.name]} />
+                    ))}
+                  </Pie>
+                  <Tooltip
+                    contentStyle={{
+                      background: '#111820',
+                      border: '1px solid #1e293b',
+                      borderRadius: '8px',
+                    }}
+                  />
+                  <Legend />
+                </PieChart>
+              </ResponsiveContainer>
+            ) : (
+              <p className="empty-cell">No session data available for chart</p>
+            )}
           </div>
         </div>
 

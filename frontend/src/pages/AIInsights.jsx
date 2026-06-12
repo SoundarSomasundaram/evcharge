@@ -25,7 +25,7 @@ export default function AIInsights() {
       const res = await fetchAIInsights();
       setResponse(res);
     } catch (err) {
-      setError(err.response?.data?.error || err.message);
+      setError(err.message);
     } finally {
       setLoading(false);
     }
@@ -37,6 +37,9 @@ export default function AIInsights() {
 
   if (loading) return <LoadingSpinner message="Generating AI insights..." />;
   if (error) return <ErrorMessage message={error} onRetry={loadData} />;
+  if (!response?.data) {
+    return <ErrorMessage message="No AI insights received from the API." onRetry={loadData} />;
+  }
 
   const insights = response.data?.insights || response.data;
   const analytics = response.data?.analytics;
